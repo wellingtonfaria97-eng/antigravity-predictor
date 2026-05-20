@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Predictor Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-box">
+                <h1>Antigravity <span>Predictor</span></h1>
+                <div class="badge">PRO Workstation</div>
+            </div>
+            <div class="bankroll-input">
+                <label>Banca Total (R$):</label>
+                <input type="number" id="bankroll" value="1000" step="100">
+            </div>
+        </header>
+
+        <section class="dashboard">
+            <aside class="sidebar">
+                <h2>Ligas Monitoradas</h2>
+                <div id="leagues-container" class="leagues-grid">
+                    <!-- Cards de Ligas Serão Inseridos Aqui via JS -->
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <div class="status-panel" id="status-panel">
+                    <div class="idle-state">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <h3>Selecione uma Liga</h3>
+                        <p>Os modelos matemáticos farão a varredura das odds da próxima rodada.</p>
+                    </div>
+                </div>
+
+                <div class="results-panel hidden" id="results-panel">
+                    <div class="results-header">
+                        <h2 id="results-title">Oportunidades +EV</h2>
+                        <span id="results-badge" class="success-badge"></span>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="opportunities-table">
+                            <thead>
+                                <tr>
+                                    <th>Horário</th>
+                                    <th>Partida</th>
+                                    <th>Mercado de Valor</th>
+                                    <th>Odd</th>
+                                    <th>EV (%)</th>
+                                    <th>Stake Recomendada</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Resultados Inseridos Via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="ignored-panel">
+                        <p id="ignored-count">0 jogos sem oportunidade (Ignorados pelo modelo).</p>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
